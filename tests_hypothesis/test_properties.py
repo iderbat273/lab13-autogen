@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import example, given, settings, strategies as st
 
 import calc
 
@@ -194,8 +194,13 @@ def test_total_score_lab_below(valid, invalid):
     assert_invalid_field(valid, 1, invalid)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="Known bug: total_score accepts lab scores above 40",
+)
 @settings(max_examples=200, deadline=None)
 @given(valid=VALID_PARTS, invalid=above(40))
+@example(valid=(0, 0, 0, 0, 0), invalid=41)
 def test_total_score_lab_above(valid, invalid):
     assert_invalid_field(valid, 1, invalid)
 

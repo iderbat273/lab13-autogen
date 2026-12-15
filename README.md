@@ -208,3 +208,43 @@ Hypothesis-ийн алдааны гэрээ тухайн зөрчлийг илр
 
 - results/hypothesis-bug.txt
 - results/hypothesis-counterexample.txt
+
+### B.3. Сөрөг жишээг тогтмол болгох
+
+Илэрсэн сөрөг жишээг дараах байдлаар тогтоосон.
+
+    @example(valid=(0, 0, 0, 0, 0), invalid=41)
+
+test_total_score_lab_above тестэд
+@pytest.mark.xfail(strict=True) тэмдэглэгээ нэмсэн.
+
+Ингэснээр шинэ clone дээр Hypothesis-ийн өмнөх
+өгөгдлийн сан байхгүй байсан ч сөрөг жишээ заавал
+ажиллана. Алдаа засагдвал strict=True тохиргооны
+улмаас XPASS үүсэж тестийн багц улаан болно.
+
+Нэмэлт ажиллуулалтын бодит үр дүн:
+
+    total_score(0, 41, 0, 0, 0) = 41
+
+calc.py файлыг өөрчлөөгүй.
+
+### B.4. Эцсийн хамралт
+
+| Үзүүлэлт | Утга |
+|---|---:|
+| Нийт тест | 22 |
+| Passed | 21 |
+| Xfailed | 1 |
+| Failed | 0 |
+| Line coverage | 39/39 = 100.0% |
+| Branch coverage | 30/30 = 100.0% |
+| Pytest exit code | 0 |
+
+Нотолгооны файлууд:
+
+- results/pytest-hypothesis.txt
+- results/cov-hypothesis.json
+- results/covpct-hypothesis.txt
+
+Хамралтыг covpct.py ашиглан JSON файлаас тооцсон.
