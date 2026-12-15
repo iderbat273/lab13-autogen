@@ -582,3 +582,37 @@ mutation score-д нөлөөлж болно.
 Амжилтгүй тохиргооны нотолгоог
 results/mutmut-pynguin-setup-failure.txt
 файлд хадгалсан.
+
+## H. GitHub болон шинэ clone-ийн эцсийн шалгалт
+
+GitHub repository:
+
+https://github.com/iderbat273/lab13-autogen
+
+Repository visibility: public.
+
+GitHub-оос шинэ хавтаст clone хийсэн бөгөөд
+шинээр venv үүсгэж requirements.txt дахь бүх
+санг дахин суулгасан.
+
+Шалгасан commit:
+
+    fbd196e75e15f1bd18790691b804230dce73cb33
+
+| Шалгуур | Үр дүн |
+|---|---|
+| Dependency check | No broken requirements found |
+| calc.py SHA256 | OK |
+| Нийт тест | 120 |
+| Passed | 115 |
+| Xfailed | 5 |
+| Failed | 0 |
+| Fresh clone exit code | 0 |
+
+Хадгалсан coverage JSON болон mutation score
+файлуудын хэмжилтийг дахин тулгаж шалгасан.
+
+Нотолгоо: results/fresh-clone-check.txt
+
+Эх код болон тестийг эцсийн нотолгооны
+commit-д өөрчлөөгүй.
