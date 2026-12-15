@@ -324,3 +324,58 @@ Line coverage 12.8 нэгж хувиар, Branch coverage
 - results/pytest-ai1-after.txt
 - results/cov-ai1-after.json
 - results/covpct-ai1-after.txt
+
+### C.2. AI 2 — Claude (Sonnet 5.5)
+
+Үйлдвэрлэгч: Anthropic.
+
+Огноо: 2026-12-15.
+
+ChatGPT-тэй ижил эхний prompt болон calc.py
+модулийг ашигласан.
+
+Загварын нэрийг оюутны Claude чатны мэдээллээр
+бүртгэсэн.
+
+Prompt: prompts/ai2.md.
+
+#### Эхний хэмжилт
+
+| Үзүүлэлт | Утга |
+|---|---:|
+| Нийт тест | 18 |
+| Passed | 17 |
+| Failed | 1 |
+| Line coverage | 34/39 = 87.2% |
+| Branch coverage | 25/30 = 83.3% |
+| Exit code | 1 |
+
+Хамрагдаагүй мөрүүд: 53, 56, 63, 65, 67.
+
+#### Улаан тестийн ангилал
+
+| Тест | Алдааны мөр | Ангилал | Авах арга хэмжээ |
+|---|---|---|---|
+| test_total_score_out_of_range[10-41-10-10-30] | test_calc.py:76, calc.py:62 | Кодын алдаа | Тухайн параметрт strict xfail нэмэх |
+
+Claude дараах сөрөг жишээг үүсгэсэн.
+
+    total_score(10, 41, 10, 10, 30)
+
+Хүлээгдэж буй үр дүн: ValueError.
+Бодит үр дүн: DID NOT RAISE ValueError.
+
+Лабораторийн оноо 0-40 байх шаардлагыг
+эх код зөрчсөн байна.
+
+AI-ийн хүлээлт зөв бөгөөд код буруу байгаа тул
+энэ тестийг устгахгүй.
+
+AI-ийн hallucination илрээгүй.
+
+Нотолгоо:
+
+- results/pytest-ai2-before.txt
+- results/cov-ai2-before.json
+- results/covpct-ai2-before.txt
+- results/ai2-counterexample.txt
