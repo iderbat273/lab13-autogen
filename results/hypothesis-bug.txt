@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /home/iderbat/lab13-autogen/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/iderbat/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collecting ... collected 22 items
+
+tests_hypothesis/test_properties.py::test_letter_grade_in_valid_set PASSED [  4%]
+tests_hypothesis/test_properties.py::test_letter_grade_monotonic PASSED  [  9%]
+tests_hypothesis/test_properties.py::test_gpa_in_valid_range PASSED      [ 13%]
+tests_hypothesis/test_properties.py::test_gpa_duplicate_metamorphic PASSED [ 18%]
+tests_hypothesis/test_properties.py::test_scholarship_in_valid_set PASSED [ 22%]
+tests_hypothesis/test_properties.py::test_scholarship_violation_zero PASSED [ 27%]
+tests_hypothesis/test_properties.py::test_total_score_in_valid_range PASSED [ 31%]
+tests_hypothesis/test_properties.py::test_scholarship_monotonic PASSED   [ 36%]
+tests_hypothesis/test_properties.py::test_letter_grade_invalid_score PASSED [ 40%]
+tests_hypothesis/test_properties.py::test_gpa_empty_scores PASSED        [ 45%]
+tests_hypothesis/test_properties.py::test_scholarship_invalid_gpa PASSED [ 50%]
+tests_hypothesis/test_properties.py::test_scholarship_invalid_credits PASSED [ 54%]
+tests_hypothesis/test_properties.py::test_total_score_att_below PASSED   [ 59%]
+tests_hypothesis/test_properties.py::test_total_score_att_above PASSED   [ 63%]
+tests_hypothesis/test_properties.py::test_total_score_lab_below PASSED   [ 68%]
+tests_hypothesis/test_properties.py::test_total_score_lab_above FAILED   [ 72%]
+tests_hypothesis/test_properties.py::test_total_score_quiz1_below PASSED [ 77%]
+tests_hypothesis/test_properties.py::test_total_score_quiz1_above PASSED [ 81%]
+tests_hypothesis/test_properties.py::test_total_score_quiz2_below PASSED [ 86%]
+tests_hypothesis/test_properties.py::test_total_score_quiz2_above PASSED [ 90%]
+tests_hypothesis/test_properties.py::test_total_score_exam_below PASSED  [ 95%]
+tests_hypothesis/test_properties.py::test_total_score_exam_above PASSED  [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_total_score_lab_above __________________________
+
+    @settings(max_examples=200, deadline=None)
+>   @given(valid=VALID_PARTS, invalid=above(40))
+                   ^^^
+
+tests_hypothesis/test_properties.py:198:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests_hypothesis/test_properties.py:200: in test_total_score_lab_above
+    assert_invalid_field(valid, 1, invalid)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+valid = (0, 0, 0, 0, 0), index = 1, invalid = 41
+
+    def assert_invalid_field(valid, index, invalid):
+        parts = list(valid)
+        parts[index] = invalid
+
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_lab_above(
+E           valid=(0, 0, 0, 0, 0),  # or any other generated value
+E           invalid=41,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/iderbat/lab13-autogen/calc.py:64
+
+tests_hypothesis/test_properties.py:173: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-15--eb4f1b41.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_lab_above - Failed: DID NOT RAISE <class 'ValueError'>
+Failing test case: test_total_score_lab_above(
+    valid=(0, 0, 0, 0, 0),  # or any other generated value
+    invalid=41,
+)
+Explanation:
+    These lines were always and only run by failing test cases:
+        /home/iderbat/lab13-autogen/calc.py:64
+========================= 1 failed, 21 passed in 1.89s =========================
