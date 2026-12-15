@@ -501,3 +501,84 @@ covpct.py ашиглан тооцсон.
 
 Энэхүү hash нь Starter commit дахь calc.py
 файлын hash-тай ижил байна.
+
+## G. Нэмэлт даалгавар — Mutation testing
+
+### G.1. Туршилтын тохиргоо
+
+- mutmut: 3.10.0
+- Бай модуль: calc.py
+- Нэг багцад үүсгэсэн мутант: 107
+- Maximum children: 2
+
+Тестийн багц бүрийг тусдаа локал clone дээр
+туршсан тул өмнөх mutation cache үр дүнд
+нөлөөлөөгүй.
+
+Тухайн clone-ийн pyproject.toml файл дахь
+pytest_add_cli_args_test_selection тохиргоогоор
+нэг тестийн багцыг сонгосон.
+
+Командууд:
+
+    mutmut run --max-children 2
+    mutmut results
+
+Үндсэн репозиторийн calc.py болон pyproject.toml
+файлыг өөрчлөөгүй.
+
+### G.2. Mutation score
+
+Mutation score = Killed / Total * 100.
+
+| Арга | Line % | Branch % | Нийт | Killed | Survived | Mutation score |
+|---|---:|---:|---:|---:|---:|---:|
+| Pynguin | 97.4% | 96.7% | 107 | 41 | 66 | 38.3% |
+| Hypothesis | 100.0% | 100.0% | 107 | 59 | 48 | 55.1% |
+| ChatGPT | 100.0% | 100.0% | 107 | 76 | 31 | 71.0% |
+| Claude | 100.0% | 100.0% | 107 | 78 | 29 | 72.9% |
+
+Дөрвөн ажиллуулалт бүгд exit code 0-тэй дууссан.
+
+### G.3. Mutation testing-ийн дүгнэлт
+
+Claude 78 мутант устгаж, энэ туршилтад хамгийн
+өндөр mutation score буюу 72.9 хувьд хүрсэн.
+
+ChatGPT 76, Hypothesis 59, Pynguin 41 мутант
+устгасан.
+
+Pynguin 97.4 хувийн line coverage-тэй боловч
+mutation score нь 38.3 хувь байгаа нь coverage
+болон assertion-ийн чанар өөр хэмжүүр болохыг
+харуулсан.
+
+Hypothesis болон хоёр AI ижил 100 хувийн
+бүтцийн хамралттай ч mutation score ялгаатай
+байсан.
+
+Тестийн тоо, assertion-ийн нарийвчлал,
+зааг утгын сонголт, шинж чанарын хүч зэрэг нь
+mutation score-д нөлөөлж болно.
+
+Мэдэгдэж буй алдааг засварлах мутант strict xfail
+тестийг XPASS болгох боломжтой тул ийм
+тэмдэглэгээний нөлөөг мөн харгалзана.
+
+Амьд үлдсэн мутантуудыг equivalent эсэхээр
+тусад нь ангилаагүй учир тэдгээрийг бүгдийг
+тестийн сул тал гэж шууд дүгнээгүй.
+
+### G.4. Нотолгоо
+
+- results/mutmut-pynguin.txt
+- results/mutmut-hypothesis.txt
+- results/mutmut-ai1.txt
+- results/mutmut-ai2.txt
+- results/mutmut-summary.txt
+
+Эхний локал clone hard link үүсгэж чадаагүй
+тул --no-hardlinks ашиглан дахин туршсан.
+Амжилтгүй тохиргооны нотолгоог
+results/mutmut-pynguin-setup-failure.txt
+файлд хадгалсан.

@@ -1,0 +1,5 @@
+Method       Total  Killed  Survived  Mutation score
+pynguin        107      41        66           38.3%
+hypothesis     107      59        48           55.1%
+ai1            107      76        31           71.0%
+ai2            107      78        29           72.9%

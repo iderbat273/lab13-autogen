@@ -1,0 +1,106 @@
+===== MUTATION TESTING =====
+Suite: tests_ai2
+Work directory: /tmp/lab13-mutmut-ai2.d9zwqf
+Selected suite: tests_ai2
+===== CONFIGURATION =====
+# Лаб 13-ын тохиргоо — БҮҮ УСТГА.
+[tool.pytest.ini_options]
+# tests_*/ хавтсаас "import calc" ажиллахын тулд (үгүй бол ModuleNotFoundError: No module named 'calc')
+pythonpath = ["."]
+# tests_pynguin/, tests_ai1/, tests_ai2/-д ижил нэртэй test_calc.py байхад "import file mismatch" гарахгүй
+addopts = "--import-mode=importlib"
+
+# Нэмэлт даалгавар (mutmut 3.x): --paths-to-mutate туг байхгүй болсон, тохиргоо энд.
+# Аль багцыг шалгахаа доорх мөрөнд солиод "mutmut run", дараа нь "mutmut results".
+[tool.mutmut]
+paths_to_mutate = ["calc.py"]
+also_copy = ["tests_pynguin/", "tests_hypothesis/", "tests_ai1/", "tests_ai2/"]
+pytest_add_cli_args_test_selection = ["tests_ai2/"]
+===== ORIGINAL SOURCE CHECK =====
+7fa8762bf5f6265f7dc92bdbe2e4208f5923a54601b03360592f40cb5c521dfd  calc.py
+===== BASELINE PYTEST =====
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /tmp/lab13-mutmut-ai2.d9zwqf
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 37 items
+
+tests_ai2/test_calc.py ................x.                                [ 48%]
+tests_ai2/test_coverage.py ...................                           [100%]
+
+======================== 36 passed, 1 xfailed in 0.17s =========================
+===== MUTMUT RUN =====
+/home/iderbat/lab13-autogen/venv/lib/python3.13/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+
+⠋ Generating mutants
+    done in 133ms (1 files mutated, 0 ignored, 0 unmodified)
+
+⠙ Running stats
+⠹ Running stats
+    done
+
+⠸ Running clean tests
+    done
+
+⠼ Running forced fail test
+    done
+Running mutation testing
+
+⠴ 0/107  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠦ 7/107  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 4  🔇 0  🧙 0
+⠧ 13/107  🎉 7 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0
+⠇ 19/107  🎉 12 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+⠏ 25/107  🎉 18 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+⠋ 31/107  🎉 24 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+⠙ 37/107  🎉 30 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0
+⠹ 43/107  🎉 32 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0
+⠸ 49/107  🎉 33 🫥 0  ⏰ 0  🤔 0  🙁 16  🔇 0  🧙 0
+⠼ 55/107  🎉 38 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+⠴ 61/107  🎉 44 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0
+⠦ 67/107  🎉 46 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0
+⠧ 73/107  🎉 49 🫥 0  ⏰ 0  🤔 0  🙁 24  🔇 0  🧙 0
+⠇ 79/107  🎉 54 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+⠏ 85/107  🎉 60 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0
+⠋ 91/107  🎉 62 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+⠙ 97/107  🎉 68 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+⠹ 103/107  🎉 74 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+⠸ 107/107  🎉 78 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0
+52.50 mutations/second
+Mutmut run exit code: 0
+===== MUTMUT RESULTS =====
+/home/iderbat/lab13-autogen/venv/lib/python3.13/site-packages/mutmut/configuration.py:189: UserWarning: The config paths_to_mutate is deprecated. Please rename it to source_paths
+  warnings.warn("The config paths_to_mutate is deprecated. Please rename it to source_paths")
+    calc.x_letter_grade__mutmut_2: survived
+    calc.x_letter_grade__mutmut_3: survived
+    calc.x_letter_grade__mutmut_6: survived
+    calc.x_gpa__mutmut_2: survived
+    calc.x_gpa__mutmut_3: survived
+    calc.x_gpa__mutmut_4: survived
+    calc.x_gpa__mutmut_5: survived
+    calc.x_scholarship__mutmut_9: survived
+    calc.x_scholarship__mutmut_10: survived
+    calc.x_scholarship__mutmut_11: survived
+    calc.x_scholarship__mutmut_12: survived
+    calc.x_total_score__mutmut_6: survived
+    calc.x_total_score__mutmut_7: survived
+    calc.x_total_score__mutmut_8: survived
+    calc.x_total_score__mutmut_9: survived
+    calc.x_total_score__mutmut_13: survived
+    calc.x_total_score__mutmut_14: survived
+    calc.x_total_score__mutmut_15: survived
+    calc.x_total_score__mutmut_16: survived
+    calc.x_total_score__mutmut_17: survived
+    calc.x_total_score__mutmut_18: survived
+    calc.x_total_score__mutmut_30: survived
+    calc.x_total_score__mutmut_31: survived
+    calc.x_total_score__mutmut_32: survived
+    calc.x_total_score__mutmut_33: survived
+    calc.x_total_score__mutmut_39: survived
+    calc.x_total_score__mutmut_40: survived
+    calc.x_total_score__mutmut_41: survived
+    calc.x_total_score__mutmut_42: survived
+Mutmut results exit code: 0
+===== SOURCE INTEGRITY =====
+7fa8762bf5f6265f7dc92bdbe2e4208f5923a54601b03360592f40cb5c521dfd  calc.py

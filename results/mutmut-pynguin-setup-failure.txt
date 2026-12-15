@@ -1,0 +1,4 @@
+===== MUTATION TESTING =====
+Suite: tests_pynguin
+Work directory: /tmp/lab13-mutmut-pynguin.W6eM39
+fatal: failed to create link '/tmp/lab13-mutmut-pynguin.W6eM39/.git/objects/e0/67bb71467307e17506a55ff017f22bcf96fadd': Invalid cross-device link
