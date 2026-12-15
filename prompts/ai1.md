@@ -92,3 +92,25 @@ def total_score(att, lab, quiz1, quiz2, exam):
     return att + lab + quiz1 + quiz2 + exam
 
 END calc.py
+
+## Iteration 1 — Coverage feedback
+
+- AI: ChatGPT
+- Model: GPT-6.2
+- Date: 2026-12-15
+
+Эхний тестийн багцын хэмжилт:
+
+- Tests: 18
+- Passed: 17
+- Failed: 1
+- Line coverage: 87.2%
+- Branch coverage: 83.3%
+- Missing lines: 47, 56, 63, 65, 67
+
+Хамрагдаагүй мөрүүдэд зориулан нэмэлт pytest тестүүд
+бич. Өмнөх тестүүдийг устгахгүй, calc.py-г өөрчлөхгүй,
+спецификацийг oracle болгон ашигла.
+
+Нэмэлт тестүүдийг test_coverage.py файлд байрлуулахаар
+pytest.mark.parametrize ашиглан үүсгэ.

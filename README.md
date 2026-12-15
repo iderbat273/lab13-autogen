@@ -292,3 +292,35 @@ AI-ийн хүлээлт зөв бөгөөд эх код буруу байна.
 - results/pytest-ai1-before.txt
 - results/cov-ai1-before.json
 - results/covpct-ai1-before.txt
+
+#### Coverage-д суурилсан давталт
+
+Эхний хэмжилтийн Missing мөрүүд болох
+47, 56, 63, 65, 67-г ChatGPT-д өгч
+15 нэмэлт тестийн кейс үүсгүүлсэн.
+
+Нэмэлт тест: tests_ai1/test_coverage.py.
+
+Нуугдсан алдааг илрүүлсэн тестийг устгаагүй,
+xfail(strict=True) тэмдэглэгээгээр хадгалсан.
+
+| Үзүүлэлт | Өмнө | Дараа |
+|---|---:|---:|
+| Нийт тест | 18 | 33 |
+| Passed | 17 | 32 |
+| Failed | 1 | 0 |
+| Xfailed | 0 | 1 |
+| Line coverage | 87.2% | 100.0% |
+| Branch coverage | 83.3% | 100.0% |
+
+Line coverage 12.8 нэгж хувиар, Branch coverage
+16.7 нэгж хувиар нэмэгдсэн.
+
+Давталтын дараа бүх 39 мөр, 30 салаа хамрагдсан.
+Хамрагдаагүй мөр үлдээгүй.
+
+Нотолгоо:
+
+- results/pytest-ai1-after.txt
+- results/cov-ai1-after.json
+- results/covpct-ai1-after.txt
