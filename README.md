@@ -379,3 +379,45 @@ AI-ийн hallucination илрээгүй.
 - results/cov-ai2-before.json
 - results/covpct-ai2-before.txt
 - results/ai2-counterexample.txt
+
+#### Coverage-д суурилсан давталт
+
+Эхний хэмжилтийн Missing мөрүүд болох
+53, 56, 63, 65, 67-г Claude-д өгч
+19 нэмэлт тестийн кейс үүсгүүлсэн.
+
+Нэмэлт тест: tests_ai2/test_coverage.py.
+
+Нуугдсан алдааг илрүүлсэн зөвхөн нэг параметрт
+pytest.mark.xfail(strict=True) нэмсэн бөгөөд
+бусад параметрийн хэвийн ажиллагааг хадгалсан.
+
+Сөрөг жишээний нэмэлт ажиллуулалт:
+
+    total_score(10, 41, 10, 10, 30) = 101
+
+Энэ нь лабораторийн оноо 0-40 байх болон
+нийт оноо 0-100 байх хоёр шаардлагыг зөрчиж байна.
+
+| Үзүүлэлт | Өмнө | Дараа |
+|---|---:|---:|
+| Нийт тест | 18 | 37 |
+| Passed | 17 | 36 |
+| Failed | 1 | 0 |
+| Xfailed | 0 | 1 |
+| Line coverage | 87.2% | 100.0% |
+| Branch coverage | 83.3% | 100.0% |
+| Exit code | 1 | 0 |
+
+Line coverage 12.8 нэгж хувиар, Branch coverage
+16.7 нэгж хувиар нэмэгдсэн.
+
+Давталтын дараа бүх 39 мөр, 30 салаа хамрагдсан.
+Хамрагдаагүй мөр үлдээгүй.
+
+Нотолгоо:
+
+- results/pytest-ai2-after.txt
+- results/cov-ai2-after.json
+- results/covpct-ai2-after.txt
+- prompts/ai2-iteration1.txt

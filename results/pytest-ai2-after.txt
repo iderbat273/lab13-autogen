@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /home/iderbat/lab13-autogen/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/iderbat/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collecting ... collected 37 items
+
+tests_ai2/test_calc.py::test_letter_grade_boundaries[100-A] PASSED       [  2%]
+tests_ai2/test_calc.py::test_letter_grade_boundaries[90-A] PASSED        [  5%]
+tests_ai2/test_calc.py::test_letter_grade_boundaries[89.99-B] PASSED     [  8%]
+tests_ai2/test_calc.py::test_letter_grade_boundaries[60-D] PASSED        [ 10%]
+tests_ai2/test_calc.py::test_letter_grade_boundaries[59.99-F] PASSED     [ 13%]
+tests_ai2/test_calc.py::test_letter_grade_out_of_range[-0.01] PASSED     [ 16%]
+tests_ai2/test_calc.py::test_letter_grade_out_of_range[100.01] PASSED    [ 18%]
+tests_ai2/test_calc.py::test_gpa_average[scores0-2.0] PASSED             [ 21%]
+tests_ai2/test_calc.py::test_gpa_average[scores1-4.0] PASSED             [ 24%]
+tests_ai2/test_calc.py::test_gpa_empty_raises PASSED                     [ 27%]
+tests_ai2/test_calc.py::test_scholarship_amounts[3.8-15-False-100] PASSED [ 29%]
+tests_ai2/test_calc.py::test_scholarship_amounts[3.4-11-False-50] PASSED [ 32%]
+tests_ai2/test_calc.py::test_scholarship_amounts[4.0-20-True-0] PASSED   [ 35%]
+tests_ai2/test_calc.py::test_scholarship_invalid_input[4.01-15] PASSED   [ 37%]
+tests_ai2/test_calc.py::test_scholarship_invalid_input[3.0--1] PASSED    [ 40%]
+tests_ai2/test_calc.py::test_total_score_max_is_100 PASSED               [ 43%]
+tests_ai2/test_calc.py::test_total_score_out_of_range[10-41-10-10-30] XFAIL [ 45%]
+tests_ai2/test_calc.py::test_total_score_out_of_range[11-40-10-10-30] PASSED [ 48%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[3.4-12-False-70] PASSED [ 51%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[3.79-20-False-70] PASSED [ 54%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[3.8-14-False-70] PASSED [ 56%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[3.0-0-False-50] PASSED [ 59%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[3.39-20-False-50] PASSED [ 62%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[2.99-20-False-0] PASSED [ 64%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[0-0-False-0] PASSED [ 67%]
+tests_ai2/test_coverage.py::test_scholarship_tiers_and_boundaries[3.8-15-True-0] PASSED [ 70%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5-20-10.01-5-15] PASSED [ 72%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5-20--1-5-15] PASSED [ 75%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5-20-5-10.01-15] PASSED [ 78%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5-20-5--1-15] PASSED [ 81%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5-20-5-5-30.01] PASSED [ 83%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5-20-5-5--1] PASSED [ 86%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[-1-20-5-5-15] PASSED [ 89%]
+tests_ai2/test_coverage.py::test_total_score_invalid_components[5--1-5-5-15] PASSED [ 91%]
+tests_ai2/test_coverage.py::test_total_score_valid_sums[0-0-0-0-0-0] PASSED [ 94%]
+tests_ai2/test_coverage.py::test_total_score_valid_sums[5-20-5-5-15-50] PASSED [ 97%]
+tests_ai2/test_coverage.py::test_total_score_valid_sums[10-40-10-10-30-100] PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-after.json
+======================== 36 passed, 1 xfailed in 0.21s =========================
