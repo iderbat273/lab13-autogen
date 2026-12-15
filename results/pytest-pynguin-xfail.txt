@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/iderbat/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 2 items
+
+tests_pynguin/test_calc.py xx                                            [100%]
+
+=========================== short test summary info ============================
+XFAIL tests_pynguin/test_calc.py::test_1
+XFAIL tests_pynguin/test_calc.py::test_15
+============================== 2 xfailed in 0.13s ==============================

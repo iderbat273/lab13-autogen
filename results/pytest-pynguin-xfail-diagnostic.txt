@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/iderbat/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 2 items
+
+tests_pynguin/test_calc.py FF                                            [100%]
+
+=================================== FAILURES ===================================
+____________________________________ test_1 ____________________________________
+tests_pynguin/test_calc.py:17: in test_1
+    calc_.gpa(scores=True)
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                                                 ^^^^^^
+E   TypeError: 'bool' object is not iterable
+___________________________________ test_15 ____________________________________
+tests_pynguin/test_calc.py:117: in test_15
+    calc_.total_score(
+calc.py:62: in total_score
+    if lab < 0 or lab > 50:
+       ^^^^^^^
+E   TypeError: '<' not supported between instances of 'str' and 'int'
+=========================== short test summary info ============================
+FAILED tests_pynguin/test_calc.py::test_1 - TypeError: 'bool' object is not i...
+FAILED tests_pynguin/test_calc.py::test_15 - TypeError: '<' not supported bet...
+============================== 2 failed in 0.13s ===============================
