@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- /home/iderbat/lab13-autogen/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/iderbat/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collecting ... collected 18 items
+
+tests_ai1/test_calc.py::test_letter_grade_boundaries[0-F] PASSED         [  5%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[59.99-F] PASSED     [ 11%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[60-D] PASSED        [ 16%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[70-C] PASSED        [ 22%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[80-B] PASSED        [ 27%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[90-A] PASSED        [ 33%]
+tests_ai1/test_calc.py::test_letter_grade_boundaries[100-A] PASSED       [ 38%]
+tests_ai1/test_calc.py::test_letter_grade_out_of_range[-1] PASSED        [ 44%]
+tests_ai1/test_calc.py::test_letter_grade_out_of_range[101] PASSED       [ 50%]
+tests_ai1/test_calc.py::test_gpa_mixed_grades PASSED                     [ 55%]
+tests_ai1/test_calc.py::test_gpa_empty_scores PASSED                     [ 61%]
+tests_ai1/test_calc.py::test_scholarship_rules[3.8-15-False-100] PASSED  [ 66%]
+tests_ai1/test_calc.py::test_scholarship_rules[3.4-12-False-70] PASSED   [ 72%]
+tests_ai1/test_calc.py::test_scholarship_rules[3.0-0-False-50] PASSED    [ 77%]
+tests_ai1/test_calc.py::test_scholarship_rules[4.0-20-True-0] PASSED     [ 83%]
+tests_ai1/test_calc.py::test_total_score_maximum PASSED                  [ 88%]
+tests_ai1/test_calc.py::test_total_score_invalid_attendance PASSED       [ 94%]
+tests_ai1/test_calc.py::test_total_score_lab_above_max FAILED            [100%]
+
+=================================== FAILURES ===================================
+________________________ test_total_score_lab_above_max ________________________
+
+    def test_total_score_lab_above_max():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:65: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      5     30      5    86%   47, 56, 63, 65, 67
+-----------------------------------------------------
+TOTAL        39      5     30      5    86%
+Coverage JSON written to file results/cov-ai1-before.json
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_lab_above_max - Failed: DID NOT RAISE <class 'ValueError'>
+========================= 1 failed, 17 passed in 0.19s =========================
